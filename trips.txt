@@ -50,8 +50,8 @@
 الوصف: 7 ليالٍ في مكة · 3 ليالٍ في المدينة
 الطلب: رحلة عمرة بالبر
 النوع: رحلة عمرة
-الغلاف: kaaba-clock.jpg
-الصور: kaaba-clock.jpg | madinah-aerial.jpg | madinah-umbrellas.jpg
+الغلاف: makkah-tower-dusk.jpg
+الصور: makkah-tower-dusk.jpg | madinah-domes-sunset.jpg | kaaba-clock.jpg | madinah-quba-night.jpg | madinah-rawdah-door.jpg | madinah-aerial.jpg
 المدة: 7 ليالٍ في مكة المكرمة | 3 ليالٍ في المدينة المنورة
 برنامج الرحلة: زيارة جميع المعالم الدينية في مكة المكرمة والمدينة المنورة.
 الإقامة: فندق فوكو (Voco).
@@ -65,8 +65,8 @@
 الوصف: 7 ليالٍ في مكة · 3 ليالٍ في المدينة
 الطلب: رحلة عمرة بالجو
 النوع: رحلة عمرة
-الغلاف: madinah-aerial.jpg
-الصور: kaaba-clock.jpg | madinah-aerial.jpg | madinah-umbrellas.jpg
+الغلاف: makkah-tower-moon.jpg
+الصور: makkah-tower-moon.jpg | madinah-quba-night.jpg | kaaba-clock.jpg | madinah-domes-sunset.jpg | madinah-rawdah-door.jpg | madinah-aerial.jpg
 المدة: 7 ليالٍ في مكة المكرمة | 3 ليالٍ في المدينة المنورة
 برنامج الرحلة: زيارة جميع المعالم الدينية في مكة المكرمة والمدينة المنورة.
 الإقامة: فندق فوكو (Voco).
@@ -81,8 +81,8 @@
 الطلب: رحلة عمرة VIP
 النوع: رحلة عمرة
 مميزة: نعم
-الغلاف: madinah-umbrellas.jpg
-الصور: kaaba-clock.jpg | madinah-aerial.jpg | madinah-umbrellas.jpg
+الغلاف: madinah-quba-night.jpg
+الصور: madinah-quba-night.jpg | makkah-tower-dusk.jpg | makkah-tower-moon.jpg | madinah-domes-sunset.jpg | madinah-rawdah-door.jpg | kaaba-clock.jpg
 الإقامة: فنادق تصنيف 5 نجوم.
 فنادق مكة المكرمة: فندق أنجوم | فندق برج الساعة
 فنادق المدينة المنورة: فندق بولمان زمزم | نوفوتيل
