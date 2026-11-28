@@ -81,8 +81,8 @@
 الطلب: رحلة عمرة VIP
 النوع: رحلة عمرة
 مميزة: نعم
-الغلاف: madinah-quba-night.jpg
-الصور: madinah-quba-night.jpg | makkah-tower-dusk.jpg | makkah-tower-moon.jpg | madinah-domes-sunset.jpg | madinah-rawdah-door.jpg | kaaba-clock.jpg
+الغلاف: kaaba-clock.jpg
+الصور: kaaba-clock.jpg | madinah-quba-night.jpg | makkah-tower-dusk.jpg | makkah-tower-moon.jpg | madinah-domes-sunset.jpg | madinah-rawdah-door.jpg
 الإقامة: فنادق تصنيف 5 نجوم.
 فنادق مكة المكرمة: فندق أنجوم | فندق برج الساعة
 فنادق المدينة المنورة: فندق بولمان زمزم | نوفوتيل
