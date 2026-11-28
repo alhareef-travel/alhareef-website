@@ -93,6 +93,7 @@
   .cover { grid-column: 1 / -1; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 40%; border-radius: 12px; display: block; background: var(--surface-2); }
   .gallery { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 18px 0 0; padding-bottom: 6px; }
   .gallery img { flex: none; height: 240px; width: auto; max-width: 82%; object-fit: cover; border-radius: 12px; scroll-snap-align: start; background: var(--surface-2); }
+  .loading { color: var(--muted); padding-block: 12px; }
   .trip h3 { font-size: 1.25rem; font-weight: 800; }
   .trip .kind { color: var(--muted); font-size: 0.93rem; }
   .price { text-align: left; line-height: 1.1; }
@@ -277,67 +278,7 @@
         <h2 id="trips-h">وجهات تستحق أن تكتشفها</h2>
         <p>رحلات مختارة، عروض مميزة، وخدمات سفر تناسب تطلعاتك. اضغط على الرحلة لعرض تفاصيلها.</p>
       </div>
-      <div class="trips">
-        <article class="trip" data-detail="lebanon">
-          <img class="cover" src="img/lebanon-jeita.jpg" alt="مغارة جعيتا في لبنان" loading="lazy">
-          <div>
-            <h3>لبنان</h3>
-            <p class="kind">رحلة سياحية · 4 أيام</p>
-          </div>
-          <div class="price"><small>ابتداءً من</small><b>$250</b></div>
-          <div class="actions">
-            <button type="button" class="more" data-open="lebanon">التفاصيل كاملة</button>
-            <button type="button" class="order" data-service="رحلة سياحية إلى لبنان">اطلب الرحلة</button>
-          </div>
-        </article>
-        <article class="trip" data-detail="jordan">
-          <div>
-            <h3>الأردن</h3>
-            <p class="kind">رحلة سياحية · 6 أيام</p>
-          </div>
-          <div class="price"><small>ابتداءً من</small><b>$350</b></div>
-          <div class="actions">
-            <button type="button" class="more" data-open="jordan">التفاصيل كاملة</button>
-            <button type="button" class="order" data-service="رحلة سياحية إلى الأردن">اطلب الرحلة</button>
-          </div>
-        </article>
-        <article class="trip" data-detail="umrahLand">
-          <img class="cover" src="img/kaaba-clock.jpg" alt="الكعبة المشرفة وبرج الساعة في مكة المكرمة" loading="lazy">
-          <div>
-            <h3>عمرة بالبر</h3>
-            <p class="kind">7 ليالٍ في مكة · 3 ليالٍ في المدينة</p>
-          </div>
-          <div class="price"><small>ابتداءً من</small><b>$550</b></div>
-          <div class="actions">
-            <button type="button" class="more" data-open="umrahLand">التفاصيل كاملة</button>
-            <button type="button" class="order" data-service="رحلة عمرة بالبر">اطلب الرحلة</button>
-          </div>
-        </article>
-        <article class="trip" data-detail="umrahAir">
-          <img class="cover" src="img/madinah-aerial.jpg" alt="المسجد النبوي في المدينة المنورة" loading="lazy">
-          <div>
-            <h3>عمرة بالجو</h3>
-            <p class="kind">7 ليالٍ في مكة · 3 ليالٍ في المدينة</p>
-          </div>
-          <div class="price"><small>ابتداءً من</small><b>$700</b></div>
-          <div class="actions">
-            <button type="button" class="more" data-open="umrahAir">التفاصيل كاملة</button>
-            <button type="button" class="order" data-service="رحلة عمرة بالجو">اطلب الرحلة</button>
-          </div>
-        </article>
-        <article class="trip vip" data-detail="vip">
-          <img class="cover" src="img/madinah-umbrellas.jpg" alt="المسجد النبوي في المدينة المنورة" loading="lazy">
-          <div>
-            <h3>عمرة VIP</h3>
-            <p class="kind">بالبر أو بالطيران</p>
-          </div>
-          <div class="price"><small>ابتداءً من</small><b>$800</b></div>
-          <div class="actions">
-            <button type="button" class="more" data-open="vip">التفاصيل كاملة</button>
-            <button type="button" class="order" data-service="رحلة عمرة VIP">اطلب الرحلة</button>
-          </div>
-        </article>
-      </div>
+      <div class="trips" id="tripList"><p class="loading">جاري تحميل الرحلات…</p></div>
       <p class="note">السعر النهائي يُحدَّد حسب الموعد وعدد الأشخاص. أرسل طلبك ونؤكده لك على واتساب.</p>
     </section>
 
@@ -357,14 +298,6 @@
           <label for="service">الخدمة أو الوجهة</label>
           <select id="service" name="service" required>
             <option value="">اختر</option>
-            <option>رحلة سياحية إلى لبنان</option>
-            <option>رحلة سياحية إلى الأردن</option>
-            <option>رحلة عمرة بالبر</option>
-            <option>رحلة عمرة بالجو</option>
-            <option>رحلة عمرة VIP</option>
-            <option>تذكرة طيران من دمشق أو حلب</option>
-            <option>فيزا سياحية</option>
-            <option>حجز فندقي</option>
             <option>أخرى</option>
           </select>
         </div>
@@ -488,15 +421,7 @@
         <h2 id="services-h">خدماتنا</h2>
         <p>اضغط على الخدمة التي تحمل «التفاصيل» لعرض المزيد.</p>
       </div>
-      <ul class="services">
-        <li><button type="button" class="svc" data-open="visa"><span class="dot"></span><span class="txt"><h3>فيز إلى الدول المتاحة</h3><p>تأشيرات سياحية للبلاد المتاحة.</p></span><span class="go">التفاصيل</span></button></li>
-        <li><button type="button" class="svc" data-open="umrahLand"><span class="dot"></span><span class="txt"><h3>عمرة بالبر</h3><p>7 ليالٍ في مكة و3 في المدينة.</p></span><span class="go">التفاصيل</span></button></li>
-        <li><button type="button" class="svc" data-open="umrahAir"><span class="dot"></span><span class="txt"><h3>عمرة بالجو</h3><p>سفر بالطيران من حماة إلى حماة.</p></span><span class="go">التفاصيل</span></button></li>
-        <li><button type="button" class="svc" data-open="vip"><span class="dot"></span><span class="txt"><h3>عمرة VIP</h3><p>رحلات عمرة بمستوى VIP.</p></span><span class="go">التفاصيل</span></button></li>
-        <li><button type="button" class="svc" data-open="flights"><span class="dot"></span><span class="txt"><h3>تذاكر طيران</h3><p>إلى جميع الدول.</p></span><span class="go">التفاصيل</span></button></li>
-        <li><div class="svc"><span class="dot"></span><span class="txt"><h3>رحلات سياحية</h3><p>إلى لبنان والأردن.</p></span></div></li>
-        <li><button type="button" class="svc" data-open="hotels"><span class="dot"></span><span class="txt"><h3>حجوزات فندقية</h3><p>في مكة والمدينة ولبنان والأردن.</p></span><span class="go">التفاصيل</span></button></li>
-      </ul>
+      <ul class="services" id="serviceList"></ul>
     </section>
 
     <section id="contact" aria-labelledby="contact-h">
@@ -541,111 +466,148 @@
   var PHONE = "963940700010";
   var $ = function (id) { return document.getElementById(id); };
 
-  /* Details shown in the sheet. Add a new entry here for each new trip or service. */
-  var DETAILS = {
-    umrah: {
-      kind: "رحلة عمرة",
-      title: "عمرة بر وطيران",
-      images: [["img/kaaba-clock.jpg", "الكعبة المشرفة وبرج الساعة"], ["img/madinah-aerial.jpg", "المسجد النبوي في المدينة المنورة"], ["img/madinah-umbrellas.jpg", "مظلات المسجد النبوي ومنارته"]],
-      price: "$550",
-      service: "رحلة عمرة (بر أو طيران)",
-      facts: [
-        ["المدة", ["7 ليالٍ في مكة المكرمة", "3 ليالٍ في المدينة المنورة"]],
-        ["برنامج الرحلة", "زيارة جميع المعالم الدينية في مكة المكرمة والمدينة المنورة."],
-        ["الإقامة", "فندق فوكو (Voco)."],
-        ["المواصلات", ["السفر بالبر، أو بالطيران بأحدث الطائرات", "من حماة إلى حماة"]],
-        ["المشمول بالسعر", "يختلف حسب كل رحلة. تواصل معنا على واتساب لمعرفة التفاصيل."],
-        ["الأوراق المطلوبة", "جواز سفر ساري المفعول فقط."]
-      ],
-      note: "السعر يبدأ من $550 ويختلف حسب موعد الرحلة. نعلن تفاصيل كل موعد وسعره الكامل عند طرحه."
-    },
-    vip: {
-      kind: "رحلة عمرة",
-      title: "عمرة VIP",
-      images: [["img/kaaba-clock.jpg", "الكعبة المشرفة وبرج الساعة"], ["img/madinah-aerial.jpg", "المسجد النبوي في المدينة المنورة"], ["img/madinah-umbrellas.jpg", "مظلات المسجد النبوي ومنارته"]],
-      price: "$800",
-      service: "رحلة عمرة VIP",
-      facts: [
-        ["الإقامة", "فنادق تصنيف 5 نجوم."],
-        ["فنادق مكة المكرمة", ["فندق أنجوم", "فندق برج الساعة"]],
-        ["فنادق المدينة المنورة", ["فندق بولمان زمزم", "نوفوتيل"]],
-        ["عدد الليالي", "اختياري، في مكة المكرمة أو المدينة المنورة."],
-        ["المواصلات", "السفر بالبر أو بالطيران."],
-        ["المشمول بالسعر", "يختلف حسب كل رحلة. تواصل معنا على واتساب لمعرفة التفاصيل."],
-        ["الأوراق المطلوبة", "جواز سفر ساري المفعول."]
-      ],
-      note: "السعر يبدأ من $800 ويختلف حسب موعد الرحلة وعدد الليالي. أرسل طلبك على واتساب ونؤكد لك السعر."
-    },
-    lebanon: {
-      kind: "رحلة سياحية",
-      title: "لبنان",
-      images: [["img/lebanon-jeita.jpg", "مغارة جعيتا"], ["img/lebanon-byblos.jpg", "قلعة جبيل"], ["img/lebanon-moussa.jpg", "قصر موسى"]],
-      price: "$250",
-      service: "رحلة سياحية إلى لبنان",
-      facts: [
-        ["المدة", ["4 أيام", "3 ليالٍ في بيروت، في منطقة جونيه"]],
-        ["الإقامة", "فندق 4 أو 5 نجوم."],
-        ["المواصلات", "من حماة إلى حماة."],
-        ["أهم المعالم", ["البترون ودير مار شربل", "مغارة جعيتا", "قلعة جبيل", "قصر موسى", "مدينة ألعاب مائية", "سيتي مول كارفور", "جبل الرحمة", "التلفريك", "حريصا"]],
-        ["المشمول بالسعر", "يختلف حسب كل رحلة. تواصل معنا على واتساب لمعرفة التفاصيل."]
-      ],
-      note: "السعر النهائي يُحدَّد حسب الموعد وعدد الأشخاص."
-    },
-    jordan: {
-      kind: "رحلة سياحية",
-      title: "الأردن",
-      price: "$350",
-      service: "رحلة سياحية إلى الأردن",
-      facts: [
-        ["المدة", ["6 أيام", "5 ليالٍ"]],
-        ["الإقامة", "فندق 4 أو 5 نجوم."],
-        ["المواصلات", "مؤمّنة."],
-        ["الوجهات", ["العقبة", "البحر الميت", "البتراء وعجائب الدنيا السبع", "وادي رم"]],
-        ["المشمول بالسعر", "يختلف حسب كل رحلة. تواصل معنا على واتساب لمعرفة التفاصيل."]
-      ],
-      note: "السعر النهائي يُحدَّد حسب الموعد وعدد الأشخاص."
-    },
-    visa: {
-      kind: "خدمة",
-      title: "فيز سياحية",
-      service: "فيزا سياحية",
-      facts: [
-        ["الخدمة", "نقدّم فيز سياحية إلى الدول المتاحة."],
-        ["الأوراق المطلوبة", ["جواز سفر", "صور شخصية"]],
-        ["كيف تطلبها", "أرسل اسم الدولة وموعد السفر على واتساب ونرد عليك بالتفاصيل."]
-      ]
-    },
-    flights: {
-      kind: "خدمة",
-      title: "تذاكر طيران",
-      service: "تذكرة طيران من دمشق أو حلب",
-      facts: [
-        ["الخدمة", "حجز تذاكر طيران من دمشق أو حلب إلى جميع البلاد."],
-        ["كيف تطلبها", "أرسل الوجهة وتاريخ السفر على واتساب ونرد عليك بالسعر."]
-      ]
-    },
-    hotels: {
-      kind: "خدمة",
-      title: "حجوزات فندقية",
-      service: "حجز فندقي",
-      facts: [
-        ["أين نحجز", ["مكة المكرمة", "المدينة المنورة", "لبنان", "الأردن"]],
-        ["كيف تطلبها", "أرسل المدينة وتاريخ الوصول وعدد الأشخاص على واتساب."]
-      ]
-    }
-  };
+  /* ---- data files: trips.txt and services.txt ---- */
+  var DETAILS = {};
+  var TRIPS = [], SERVICES = [];
 
-  (function () {
-    var base = DETAILS.umrah; delete DETAILS.umrah;
-    function make(title, svc, transport, price, note) {
-      var d = JSON.parse(JSON.stringify(base));
-      d.title = title; d.service = svc; d.price = price; d.note = note;
-      d.facts[3] = ["المواصلات", transport];
-      return d;
+  function parseBlocks(text) {
+    var items = [], cur = null;
+    String(text || "").replace(/^\uFEFF/, "").split(/\r?\n/).forEach(function (raw) {
+      var line = raw.trim();
+      if (!line || line.indexOf("//") === 0) return;
+      if (line.charAt(0) === "#") { cur = { title: line.replace(/^#+\s*/, "").trim(), props: [] }; items.push(cur); return; }
+      if (!cur) return;
+      var m = line.match(/^([^:\uFF1A]+)[:\uFF1A]\s*(.*)$/);
+      if (m && m[2] !== "") cur.props.push([m[1].trim(), m[2].trim()]);
+    });
+    return items.filter(function (i) { return i.title; });
+  }
+  function getProp(item, key) {
+    for (var i = 0; i < item.props.length; i++) if (item.props[i][0] === key) return item.props[i][1];
+    return "";
+  }
+  function splitList(v) { return v.split("|").map(function (x) { return x.trim(); }).filter(Boolean); }
+  function imgPath(f) { return /^(https?:|\/|img\/)/.test(f) ? f : "img/" + f; }
+  function yes(v) { return /^(نعم|yes|true|1)$/i.test(v); }
+  function priceText(v) { v = v.trim(); return /^[\d.,]+$/.test(v) ? "$" + v : v; }
+
+  var TRIP_KEYS = ["السعر", "الغلاف", "الصور", "الوصف", "الطلب", "ملاحظة", "النوع", "إخفاء", "مميزة"];
+  var SVC_KEYS = ["الوصف", "الطلب", "الرحلة", "إخفاء"];
+
+  function factsOf(item, reserved) {
+    var out = [];
+    item.props.forEach(function (p) {
+      if (reserved.indexOf(p[0]) !== -1) return;
+      var list = splitList(p[1]);
+      out.push([p[0], list.length > 1 ? list : p[1]]);
+    });
+    return out;
+  }
+
+  function buildTrip(item, idx) {
+    var imgs = splitList(getProp(item, "الصور"));
+    var cover = getProp(item, "الغلاف") || imgs[0] || "";
+    return {
+      key: "t" + idx, title: item.title,
+      kind: getProp(item, "النوع") || "رحلة",
+      desc: getProp(item, "الوصف"),
+      price: priceText(getProp(item, "السعر")),
+      service: getProp(item, "الطلب") || item.title,
+      note: getProp(item, "ملاحظة"),
+      vip: yes(getProp(item, "مميزة")),
+      hidden: yes(getProp(item, "إخفاء")),
+      cover: cover ? imgPath(cover) : "",
+      images: imgs.map(function (f) { return [imgPath(f), item.title]; }),
+      facts: factsOf(item, TRIP_KEYS)
+    };
+  }
+  function buildService(item, idx) {
+    return {
+      key: "s" + idx, title: item.title, kind: "خدمة",
+      desc: getProp(item, "الوصف"),
+      service: getProp(item, "الطلب"),
+      tripTitle: getProp(item, "الرحلة"),
+      hidden: yes(getProp(item, "إخفاء")),
+      facts: factsOf(item, SVC_KEYS)
+    };
+  }
+
+  function loadText(url) {
+    return fetch(url + "?v=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(url); return r.arrayBuffer(); })
+      .then(function (b) { return new TextDecoder("utf-8").decode(b); });
+  }
+
+  function renderTrips() {
+    var box = $("tripList"); box.textContent = "";
+    var shown = TRIPS.filter(function (t) { return !t.hidden; });
+    if (!shown.length) { box.appendChild(el("p", "لا توجد رحلات معروضة حالياً. تواصل معنا على واتساب لمعرفة العروض.", "loading")); return; }
+    shown.forEach(function (t) {
+      DETAILS[t.key] = { kind: t.kind, title: t.title, images: t.images, price: t.price, service: t.service, facts: t.facts, note: t.note };
+      var card = el("article", "", "trip" + (t.vip ? " vip" : ""));
+      card.setAttribute("data-detail", t.key);
+      if (t.cover) { var im = el("img", "", "cover"); im.src = t.cover; im.alt = t.title; im.loading = "lazy"; card.appendChild(im); }
+      var head = el("div"); head.appendChild(el("h3", t.title));
+      if (t.desc) head.appendChild(el("p", t.desc, "kind"));
+      card.appendChild(head);
+      if (t.price) {
+        var pr = el("div", "", "price"); pr.appendChild(el("small", "ابتداءً من")); pr.appendChild(el("b", t.price)); card.appendChild(pr);
+      }
+      var act = el("div", "", "actions");
+      var more = el("button", "التفاصيل كاملة", "more"); more.type = "button"; more.setAttribute("data-open", t.key); act.appendChild(more);
+      var ord = el("button", "اطلب الرحلة", "order"); ord.type = "button"; ord.setAttribute("data-service", t.service); act.appendChild(ord);
+      card.appendChild(act);
+      box.appendChild(card);
+    });
+  }
+
+  function renderServices() {
+    var ul = $("serviceList"); ul.textContent = "";
+    SERVICES.filter(function (s) { return !s.hidden; }).forEach(function (s) {
+      var openKey = "";
+      if (s.tripTitle) {
+        TRIPS.forEach(function (t) { if (t.title === s.tripTitle && !t.hidden) openKey = t.key; });
+      } else if (s.facts.length) {
+        DETAILS[s.key] = { kind: s.kind, title: s.title, service: s.service, facts: s.facts };
+        openKey = s.key;
+      }
+      var li = el("li");
+      var row = el(openKey ? "button" : "div", "", "svc");
+      if (openKey) { row.type = "button"; row.setAttribute("data-open", openKey); }
+      row.appendChild(el("span", "", "dot"));
+      var txt = el("span", "", "txt"); txt.appendChild(el("h3", s.title));
+      if (s.desc) txt.appendChild(el("p", s.desc));
+      row.appendChild(txt);
+      if (openKey) row.appendChild(el("span", "التفاصيل", "go"));
+      li.appendChild(row); ul.appendChild(li);
+    });
+  }
+
+  function renderOptions() {
+    var seen = {}, sel = $("service");
+    var other = sel.querySelector("option:last-child");
+    function add(v) {
+      if (!v || seen[v]) return; seen[v] = 1;
+      var o = document.createElement("option"); o.textContent = v; sel.insertBefore(o, other);
     }
-    DETAILS.umrahLand = make("عمرة بالبر", "رحلة عمرة بالبر", ["السفر بالبر", "من حماة إلى حماة"], "$550", "السعر يبدأ من $550 ويختلف حسب موعد الرحلة. نعلن تفاصيل كل موعد وسعره الكامل عند طرحه.");
-    DETAILS.umrahAir = make("عمرة بالجو", "رحلة عمرة بالجو", ["السفر بالطيران بأحدث الطائرات", "من حماة إلى حماة"], "$700", "السعر يبدأ من $700 ويختلف حسب موعد الرحلة. نعلن تفاصيل كل موعد وسعره الكامل عند طرحه.");
-  })();
+    TRIPS.forEach(function (t) { if (!t.hidden) add(t.service); });
+    SERVICES.forEach(function (s) { if (!s.hidden && !s.tripTitle) add(s.service); });
+  }
+
+  function loadAll() {
+    return Promise.all([
+      loadText("trips.txt").then(function (t) { TRIPS = parseBlocks(t).map(buildTrip); }).catch(function () { TRIPS = null; }),
+      loadText("services.txt").then(function (t) { SERVICES = parseBlocks(t).map(buildService); }).catch(function () { SERVICES = null; })
+    ]).then(function () {
+      if (TRIPS === null) {
+        TRIPS = [];
+        var box = $("tripList"); box.textContent = "";
+        box.appendChild(el("p", "تعذّر تحميل الرحلات الآن. تواصل معنا على واتساب وسنرسل لك العروض.", "loading"));
+      } else { renderTrips(); }
+      if (SERVICES === null) { SERVICES = []; } else { renderServices(); }
+      renderOptions();
+    });
+  }
 
   var name = $("name"), service = $("service"), depart = $("depart"), ret = $("ret"),
       people = $("people"), notes = $("notes"), send = $("send"), msg = $("msg");
@@ -763,17 +725,13 @@
     goBook(d && d.service);
   });
 
-  Array.prototype.forEach.call(document.querySelectorAll("[data-open]"), function (b) {
-    b.addEventListener("click", function (e) { e.stopPropagation(); openSheet(b.getAttribute("data-open")); });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll(".trip[data-detail]"), function (card) {
-    card.addEventListener("click", function (e) {
-      if (e.target.closest("button")) return;
-      openSheet(card.getAttribute("data-detail"));
-    });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll(".order"), function (b) {
-    b.addEventListener("click", function (e) { e.stopPropagation(); goBook(b.getAttribute("data-service")); });
+  document.addEventListener("click", function (e) {
+    var o = e.target.closest("[data-open]");
+    if (o) { openSheet(o.getAttribute("data-open")); return; }
+    var b = e.target.closest(".order");
+    if (b) { goBook(b.getAttribute("data-service")); return; }
+    var card = e.target.closest(".trip[data-detail]");
+    if (card) openSheet(card.getAttribute("data-detail"));
   });
   $("heroBook").addEventListener("click", function (e) { e.preventDefault(); goBook(); });
 
@@ -859,6 +817,8 @@
     a.addEventListener("focus", set);
     a.addEventListener("pointerdown", set);
   });
+
+  loadAll();
 })();
 </script>
 
