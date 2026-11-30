@@ -25,8 +25,8 @@
 الوصف: رحلة سياحية · 4 أيام
 الطلب: رحلة سياحية إلى لبنان
 النوع: رحلة سياحية
-الغلاف: lebanon-jeita.jpg
-الصور: lebanon-jeita.jpg | lebanon-byblos.jpg | lebanon-moussa.jpg
+الغلاف: lebanon-byblos-souk.jpg
+الصور: lebanon-byblos-souk.jpg | lebanon-jeita.jpg | lebanon-byblos.jpg | lebanon-moussa.jpg | lebanon-raouche.jpg | lebanon-beirut-sign.jpg | lebanon-souvenir-shop.jpg | lebanon-road-sign.jpg
 المدة: 4 أيام | 3 ليالٍ في بيروت، في منطقة جونيه
 الإقامة: فندق 4 أو 5 نجوم.
 المواصلات: من حماة إلى حماة.
