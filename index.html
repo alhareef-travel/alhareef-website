@@ -304,7 +304,7 @@
         </div>
 
         <div class="field">
-          <label for="service">الخدمة أو الوجهة</label>
+          <label for="service">الرحلة</label>
           <select id="service" name="service" required>
             <option value="">اختر</option>
             <option>أخرى</option>
@@ -314,17 +314,12 @@
         <div class="two">
           <div class="field">
             <label for="depart">تاريخ السفر</label>
-            <input id="depart" name="depart" type="date" required>
+            <input id="depart" name="depart" type="text" inputmode="numeric" class="en" dir="ltr" maxlength="10" autocomplete="off" placeholder="DD/MM/YYYY" required>
           </div>
           <div class="field">
-            <label for="ret">تاريخ العودة <span class="opt">(اختياري)</span></label>
-            <input id="ret" name="ret" type="date">
+            <label for="people">عدد الأشخاص</label>
+            <input id="people" name="people" type="text" inputmode="numeric" class="en" dir="ltr" maxlength="2" autocomplete="off" value="1">
           </div>
-        </div>
-
-        <div class="field">
-          <label for="people">عدد الأشخاص</label>
-          <input id="people" name="people" type="number" inputmode="numeric" min="1" max="99" value="1">
         </div>
 
         <div class="field">
@@ -371,17 +366,17 @@
         <div class="two">
           <div class="field">
             <label for="tdepart">تاريخ الذهاب</label>
-            <input id="tdepart" type="date" required>
+            <input id="tdepart" type="text" inputmode="numeric" class="en" dir="ltr" maxlength="10" autocomplete="off" placeholder="DD/MM/YYYY" required>
           </div>
           <div class="field" id="tretWrap">
             <label for="tret">تاريخ العودة</label>
-            <input id="tret" type="date">
+            <input id="tret" type="text" inputmode="numeric" class="en" dir="ltr" maxlength="10" autocomplete="off" placeholder="DD/MM/YYYY">
           </div>
         </div>
         <div class="two">
           <div class="field">
             <label for="tpeople">عدد المسافرين</label>
-            <input id="tpeople" type="number" inputmode="numeric" min="1" max="99" value="1">
+            <input id="tpeople" type="text" inputmode="numeric" class="en" dir="ltr" maxlength="2" autocomplete="off" value="1">
           </div>
           <div class="field">
             <label for="tname">الاسم</label>
@@ -442,7 +437,7 @@
         <div class="row"><dt>العنوان</dt><dd>حماة، الأندلس، مقابل العيادات الشاملة</dd></div>
         <div class="row"><dt>ساعات الدوام</dt><dd>من 10 صباحاً إلى 12 ليلاً</dd></div>
         <div class="row"><dt>انستغرام</dt><dd><a class="num" href="https://www.instagram.com/Alhareef.travel" target="_blank" rel="noopener">@Alhareef.travel</a></dd></div>
-        <div class="row"><dt>فيسبوك</dt><dd><a href="https://www.facebook.com/share/1FWnx3vq2s/" target="_blank" rel="noopener">صفحة الحريف على فيسبوك</a></dd></div>
+        <div class="row"><dt>فيسبوك</dt><dd><a class="num" href="https://www.facebook.com/share/1FWnx3vq2s/" target="_blank" rel="noopener">Al-Hareef Travel</a></dd></div>
       </dl>
     </section>
   </main>
@@ -595,7 +590,7 @@
       if (s.tripTitle) {
         TRIPS.forEach(function (t) { if (t.title === s.tripTitle && !t.hidden) openKey = t.key; });
       } else if (s.facts.length || (s.images && s.images.length)) {
-        DETAILS[s.key] = { kind: s.kind, title: s.title, service: s.service, facts: s.facts, images: s.images && s.images.length ? s.images : null };
+        DETAILS[s.key] = { isService: true, kind: s.kind, title: s.title, service: s.service, facts: s.facts, images: s.images && s.images.length ? s.images : null };
         openKey = s.key;
       }
       var li = el("li");
@@ -618,7 +613,7 @@
       var o = document.createElement("option"); o.textContent = v; sel.insertBefore(o, other);
     }
     TRIPS.forEach(function (t) { if (!t.hidden) add(t.service); });
-    SERVICES.forEach(function (s) { if (!s.hidden && !s.tripTitle) add(s.service); });
+    
   }
 
   function loadAll() {
@@ -637,22 +632,40 @@
     });
   }
 
-  var name = $("name"), service = $("service"), depart = $("depart"), ret = $("ret"),
+  var name = $("name"), service = $("service"), depart = $("depart"),
       people = $("people"), notes = $("notes"), send = $("send"), msg = $("msg");
 
   function two(n) { return n < 10 ? "0" + n : "" + n; }
   var now = new Date();
   var today = now.getFullYear() + "-" + two(now.getMonth() + 1) + "-" + two(now.getDate());
-  depart.min = today; ret.min = today;
 
-  function fmt(v) { if (!v) return ""; var p = v.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+  /* English digits only: Arabic-Indic digits are converted, dates are typed as DD/MM/YYYY */
+  function latin(v) {
+    return String(v).replace(/[\u0660-\u0669]/g, function (c) { return c.charCodeAt(0) - 0x0660; })
+                    .replace(/[\u06F0-\u06F9]/g, function (c) { return c.charCodeAt(0) - 0x06F0; });
+  }
+  function maskDate(inp) {
+    var d = latin(inp.value).replace(/\D/g, "").slice(0, 8), o = d;
+    if (d.length > 4) o = d.slice(0, 2) + "/" + d.slice(2, 4) + "/" + d.slice(4);
+    else if (d.length > 2) o = d.slice(0, 2) + "/" + d.slice(2);
+    inp.value = o;
+  }
+  function validDate(v) {
+    var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v || ""); if (!m) return false;
+    var d = +m[1], mo = +m[2], y = +m[3];
+    return mo >= 1 && mo <= 12 && d >= 1 && d <= 31 && y >= 2024 && y <= 2100;
+  }
+  function fmt(v) { return v || ""; }
+  function maskNum(inp) { inp.value = latin(inp.value).replace(/\D/g, "").slice(0, 2); }
+  Array.prototype.forEach.call(document.querySelectorAll("input.en"), function (inp) {
+    inp.addEventListener("input", function () { if (inp.getAttribute("placeholder") === "DD/MM/YYYY") maskDate(inp); else maskNum(inp); });
+  });
 
   function buildText() {
     var lines = ["السلام عليكم، أريد الاستفسار عن السعر."];
     lines.push("الاسم: " + name.value.trim());
-    lines.push("الخدمة أو الوجهة: " + service.value);
+    lines.push("الرحلة: " + service.value);
     lines.push("تاريخ السفر: " + fmt(depart.value));
-    if (ret.value) lines.push("تاريخ العودة: " + fmt(ret.value));
     lines.push("عدد الأشخاص: " + (people.value || "1"));
     if (notes.value.trim()) lines.push("ملاحظات: " + notes.value.trim());
     return lines.join("\n");
@@ -665,13 +678,12 @@
   function missing() {
     if (!name.value.trim()) return name;
     if (!service.value) return service;
-    if (!depart.value) return depart;
+    if (!validDate(depart.value)) return depart;
     return null;
   }
 
   ["input", "change"].forEach(function (ev) {
-    [name, service, depart, ret, people, notes].forEach(function (el) { el.addEventListener(ev, function () {
-      if (el === depart) ret.min = depart.value || today;
+    [name, service, depart, people, notes].forEach(function (el) { el.addEventListener(ev, function () {
       msg.textContent = ""; update();
     }); });
   });
@@ -680,7 +692,7 @@
     var m = missing();
     if (m) {
       e.preventDefault();
-      msg.textContent = m === name ? "اكتب اسمك أولاً." : m === service ? "اختر الخدمة أو الوجهة." : "حدد تاريخ السفر.";
+      msg.textContent = m === name ? "اكتب اسمك أولاً." : m === service ? "اختر الرحلة." : "اكتب تاريخ السفر بالشكل 25/12/2026.";
       m.focus();
       return;
     }
@@ -750,6 +762,10 @@
   $("sheetCta").addEventListener("click", function () {
     var d = DETAILS[currentKey];
     closeSheet();
+    if (d && d.isService) {
+      location.href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent("السلام عليكم، أريد الاستفسار عن خدمة: " + (d.service || d.title));
+      return;
+    }
     goBook(d && d.service);
   });
 
@@ -777,7 +793,6 @@
   /* ---- tickets ---- */
   var ttype = $("ttype"), tfrom = $("tfrom"), tto = $("tto"), tdepart = $("tdepart"), tret = $("tret"),
       tpeople = $("tpeople"), tname = $("tname"), tsend = $("tsend"), tmsg = $("tmsg");
-  tdepart.min = today; tret.min = today;
   function ticketText() {
     var l = ["السلام عليكم، أريد الاستفسار عن سعر تذكرة طيران."];
     l.push("الاسم: " + tname.value.trim());
@@ -795,15 +810,14 @@
   }
   [ttype, tfrom, tto, tdepart, tret, tpeople, tname].forEach(function (e) {
     ["input", "change"].forEach(function (ev) { e.addEventListener(ev, function () {
-      if (e === tdepart) tret.min = tdepart.value || today;
       tmsg.textContent = ""; tUpdate();
     }); });
   });
   tsend.addEventListener("click", function (e) {
-    var m = !tname.value.trim() ? tname : !tto.value.trim() ? tto : !tdepart.value ? tdepart : null;
+    var m = !tname.value.trim() ? tname : !tto.value.trim() ? tto : !validDate(tdepart.value) ? tdepart : null;
     if (m) {
       e.preventDefault();
-      tmsg.textContent = m === tname ? "اكتب اسمك أولاً." : m === tto ? "اكتب وجهة السفر." : "حدد تاريخ الذهاب.";
+      tmsg.textContent = m === tname ? "اكتب اسمك أولاً." : m === tto ? "اكتب وجهة السفر." : "اكتب تاريخ الذهاب بالشكل 25/12/2026.";
       m.focus(); return;
     }
     tUpdate();
