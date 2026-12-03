@@ -240,6 +240,23 @@
     .gallery img { height: 300px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  /* date picker: English digits, tap to choose */
+  input.dp { text-align: right; cursor: pointer; }
+  .cal { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .cal[hidden] { display: none; }
+  .calbox { width: 100%; max-width: 340px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px; direction: rtl; }
+  .calhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .calhead b { font-size: 1.05rem; direction: rtl; }
+  .calnav { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); font-size: 1.4rem; cursor: pointer; }
+  .calnav:disabled { opacity: .3; cursor: default; }
+  .calgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; direction: rtl; }
+  .calgrid .wd { text-align: center; color: var(--muted); font-size: .78rem; padding-block: 4px; }
+  .calgrid button { height: 40px; border-radius: 10px; border: 0; background: transparent; color: var(--fg); font: inherit; font-variant-numeric: lining-nums; cursor: pointer; }
+  .calgrid button:hover { background: var(--surface-2); }
+  .calgrid button:disabled { color: var(--muted); opacity: .35; cursor: default; background: transparent; }
+  .calgrid button.sel { background: var(--accent); color: var(--accent-ink); font-weight: 800; }
+  .calgrid button.tod { outline: 1px solid var(--muted); }
+  .calclose { width: 100%; margin-top: 10px; padding: 11px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
 </style>
 
 </head>
@@ -314,7 +331,7 @@
         <div class="two">
           <div class="field">
             <label for="depart">تاريخ السفر</label>
-            <input id="depart" name="depart" type="text" inputmode="numeric" class="en" dir="ltr" maxlength="10" autocomplete="off" placeholder="DD/MM/YYYY" required>
+            <input id="depart" name="depart" type="text" class="dp" dir="ltr" readonly autocomplete="off" placeholder="اضغط لاختيار التاريخ" required>
           </div>
           <div class="field">
             <label for="people">عدد الأشخاص</label>
@@ -366,11 +383,11 @@
         <div class="two">
           <div class="field">
             <label for="tdepart">تاريخ الذهاب</label>
-            <input id="tdepart" type="text" inputmode="numeric" class="en" dir="ltr" maxlength="10" autocomplete="off" placeholder="DD/MM/YYYY" required>
+            <input id="tdepart" type="text" class="dp" dir="ltr" readonly autocomplete="off" placeholder="اضغط لاختيار التاريخ" required>
           </div>
           <div class="field" id="tretWrap">
             <label for="tret">تاريخ العودة</label>
-            <input id="tret" type="text" inputmode="numeric" class="en" dir="ltr" maxlength="10" autocomplete="off" placeholder="DD/MM/YYYY">
+            <input id="tret" type="text" class="dp" dir="ltr" readonly autocomplete="off" placeholder="اضغط لاختيار التاريخ">
           </div>
         </div>
         <div class="two">
@@ -697,6 +714,64 @@
       return;
     }
     update();
+  });
+
+  /* ---- date picker (Gregorian, English digits, no typing) ---- */
+  var MONTHS = ["كانون الثاني", "شباط", "آذار", "نيسان", "أيار", "حزيران", "تموز", "آب", "أيلول", "تشرين الأول", "تشرين الثاني", "كانون الأول"];
+  var WDAYS = ["سبت", "أحد", "اثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة"];
+  function parseD(v) { var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v || ""); return m ? new Date(+m[3], +m[2] - 1, +m[1]) : null; }
+  function fmtD(d) { return two(d.getDate()) + "/" + two(d.getMonth() + 1) + "/" + d.getFullYear(); }
+  var cal = document.createElement("div"); cal.className = "cal"; cal.hidden = true;
+  cal.innerHTML = '<div class="calbox" role="dialog" aria-modal="true" aria-label="اختيار التاريخ"><div class="calhead"><button type="button" class="calnav" id="calPrev" aria-label="الشهر السابق">\u203A</button><b id="calTitle"></b><button type="button" class="calnav" id="calNext" aria-label="الشهر التالي">\u2039</button></div><div class="calgrid" id="calGrid"></div><button type="button" class="calclose" id="calClose">إغلاق</button></div>';
+  document.body.appendChild(cal);
+  var calInput = null, calMin = null, calView = null;
+  function calRender() {
+    var y = calView.getFullYear(), m = calView.getMonth(), grid = $("calGrid"), sel = parseD(calInput.value);
+    $("calTitle").textContent = MONTHS[m] + " " + y;
+    var first = new Date(y, m, 1), lead = (first.getDay() + 1) % 7, days = new Date(y, m + 1, 0).getDate();
+    grid.textContent = "";
+    WDAYS.forEach(function (w) { var d = document.createElement("div"); d.className = "wd"; d.textContent = w; grid.appendChild(d); });
+    for (var i = 0; i < lead; i++) grid.appendChild(document.createElement("span"));
+    for (var n = 1; n <= days; n++) {
+      var dt = new Date(y, m, n), b = document.createElement("button");
+      b.type = "button"; b.textContent = String(n);
+      if (dt < calMin) b.disabled = true;
+      if (sel && dt.getTime() === sel.getTime()) b.className = "sel";
+      else if (dt.getTime() === new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()) b.className = "tod";
+      b.setAttribute("data-d", fmtD(dt));
+      grid.appendChild(b);
+    }
+    $("calPrev").disabled = new Date(y, m, 1) <= new Date(calMin.getFullYear(), calMin.getMonth(), 1);
+  }
+  function openCal(input, min) {
+    calInput = input; calMin = min || new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var cur = parseD(input.value) || calMin; if (cur < calMin) cur = calMin;
+    calView = new Date(cur.getFullYear(), cur.getMonth(), 1);
+    calRender(); cal.hidden = false;
+  }
+  function closeCal() { cal.hidden = true; if (calInput) { try { calInput.focus(); } catch (e) {} } }
+  $("calPrev").addEventListener("click", function () { calView = new Date(calView.getFullYear(), calView.getMonth() - 1, 1); calRender(); });
+  $("calNext").addEventListener("click", function () { calView = new Date(calView.getFullYear(), calView.getMonth() + 1, 1); calRender(); });
+  $("calClose").addEventListener("click", closeCal);
+  cal.addEventListener("click", function (e) {
+    if (e.target === cal) { closeCal(); return; }
+    var b = e.target.closest("button[data-d]");
+    if (!b || b.disabled) return;
+    calInput.value = b.getAttribute("data-d");
+    calInput.dispatchEvent(new Event("input", { bubbles: true }));
+    calInput.dispatchEvent(new Event("change", { bubbles: true }));
+    if (calInput.id === "tdepart") { var r = parseD(tret.value), d0 = parseD(tdepart.value); if (r && d0 && r < d0) { tret.value = ""; tret.dispatchEvent(new Event("input", { bubbles: true })); } }
+    closeCal();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !cal.hidden) closeCal(); });
+  Array.prototype.forEach.call(document.querySelectorAll("input.dp"), function (inp) {
+    function go() {
+      var min = null;
+      if (inp.id === "tret") min = parseD($("tdepart").value);
+      openCal(inp, min);
+    }
+    inp.addEventListener("click", go);
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
   });
 
   /* ---- details sheet ---- */
