@@ -510,11 +510,25 @@
   }
   function splitList(v) { return v.split("|").map(function (x) { return x.trim(); }).filter(Boolean); }
   function imgPath(f) { return /^(https?:|\/|img\/)/.test(f) ? f : "img/" + f; }
+  /* "الحذف: 15/1/2027" hides the item automatically from the start of that day (device date).
+     Year is optional: with "15/1" the next 15 January is used. Bad dates are ignored (item stays). */
+  function expired(v) {
+    if (!v) return false;
+    v = String(v).replace(/[\u0660-\u0669]/g, function (c) { return c.charCodeAt(0) - 0x0660; });
+    var m = /^\s*(\d{1,2})\s*[\/\-.]\s*(\d{1,2})(?:\s*[\/\-.]\s*(\d{2,4}))?\s*$/.exec(v);
+    if (!m) return false;
+    var now = new Date(), d = +m[1], mo = +m[2], y = m[3] ? +m[3] : now.getFullYear();
+    if (y < 100) y += 2000;
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return false;
+    var at = new Date(y, mo - 1, d, 0, 0, 0);
+    if (!m[3] && now - at > 180 * 86400000) at = new Date(y + 1, mo - 1, d, 0, 0, 0);
+    return now >= at;
+  }
   function yes(v) { return /^(نعم|yes|true|1)$/i.test(v); }
   function priceText(v) { v = v.trim(); return /^[\d.,]+$/.test(v) ? "$" + v : v; }
 
-  var TRIP_KEYS = ["السعر", "الغلاف", "الصور", "الوصف", "الطلب", "ملاحظة", "النوع", "إخفاء", "مميزة", "جديد"];
-  var SVC_KEYS = ["الوصف", "الطلب", "الرحلة", "إخفاء", "الصور", "جديد"];
+  var TRIP_KEYS = ["السعر", "الغلاف", "الصور", "الوصف", "الطلب", "ملاحظة", "النوع", "إخفاء", "مميزة", "جديد", "الحذف"];
+  var SVC_KEYS = ["الوصف", "الطلب", "الرحلة", "إخفاء", "الصور", "جديد", "الحذف"];
 
   function factsOf(item, reserved) {
     var out = [];
@@ -538,7 +552,7 @@
       note: getProp(item, "ملاحظة"),
       vip: yes(getProp(item, "مميزة")),
       isNew: yes(getProp(item, "جديد")),
-      hidden: yes(getProp(item, "إخفاء")),
+      hidden: yes(getProp(item, "إخفاء")) || expired(getProp(item, "الحذف")),
       cover: cover ? imgPath(cover) : "",
       images: imgs.map(function (f) { return [imgPath(f), item.title]; }),
       facts: factsOf(item, TRIP_KEYS)
@@ -552,7 +566,7 @@
       tripTitle: getProp(item, "الرحلة"),
       isNew: yes(getProp(item, "جديد")),
       images: splitList(getProp(item, "الصور")).map(function (f) { return [imgPath(f), item.title]; }),
-      hidden: yes(getProp(item, "إخفاء")),
+      hidden: yes(getProp(item, "إخفاء")) || expired(getProp(item, "الحذف")),
       facts: factsOf(item, SVC_KEYS)
     };
   }
